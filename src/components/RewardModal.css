@@ -1,0 +1,67 @@
+.rw-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.85);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn .2s ease;
+  padding: 1rem;
+}
+.rw-box {
+  position: relative;
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  padding: 2rem 1.75rem 1.75rem;
+  width: 100%; max-width: 340px;
+  text-align: center;
+  animation: scaleIn .35s cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+}
+.rw-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg,var(--green),var(--blue),var(--purple));
+}
+.rw-confetti { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.conf {
+  position:absolute; top:50%; left:50%;
+  width:7px; height:7px; border-radius:2px;
+  animation: confOut .9s ease-out calc(var(--i)*.055s) both;
+}
+.conf:nth-child(odd)  { background: var(--green); }
+.conf:nth-child(even) { background: var(--yellow); }
+.conf:nth-child(3n)   { background: var(--blue); border-radius:50%; }
+.conf:nth-child(4n)   { background: var(--purple); }
+@keyframes confOut {
+  from { transform:translate(-50%,-50%) scale(0); opacity:1; }
+  to   {
+    transform: translate(
+      calc(-50% + calc(sin(calc(var(--i) * 22.5deg)) * 130px)),
+      calc(-50% + calc(cos(calc(var(--i) * 22.5deg)) * 130px))
+    ) scale(1) rotate(360deg);
+    opacity:0;
+  }
+}
+.rw-top { display:flex; justify-content:center; align-items:flex-end; gap:-10px; margin-bottom:1rem; position:relative; }
+.rw-big-icon  { font-size:52px; line-height:1; }
+.rw-badge-icon{ font-size:30px; margin-left:-8px; margin-bottom:2px; }
+.rw-title { font-size:22px; font-weight:800; color:var(--text); margin-bottom:.25rem; }
+.rw-name  { font-size:13px; color:var(--text2); margin-bottom:1rem; font-family:var(--mono); }
+.rw-xp {
+  display:inline-block; background:rgba(0,255,136,.1);
+  color:var(--green); border:1px solid rgba(0,255,136,.25);
+  border-radius:20px; padding:5px 20px;
+  font-size:20px; font-weight:800; font-family:var(--mono);
+  margin-bottom:.75rem;
+}
+.rw-badge-row { margin-bottom:1.5rem; }
+.rw-badge-pill {
+  display:inline-block; font-size:12px; color:var(--text2);
+  background:var(--bg3); border:1px solid var(--border2);
+  border-radius:20px; padding:4px 12px;
+}
+.rw-btn {
+  width:100%; padding:14px; font-size:16px; font-weight:800;
+  font-family:var(--sans); background:var(--green); color:#000;
+  border:none; border-radius:12px; cursor:pointer;
+  transition: all .15s;
+}
+.rw-btn:hover { background:var(--green2); box-shadow:0 4px 20px rgba(0,255,136,.3); }

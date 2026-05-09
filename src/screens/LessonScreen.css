@@ -1,0 +1,87 @@
+.ls-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ── top bar ── */
+.ls-bar {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+.ls-back {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 8px; color: var(--text); font-size: 16px;
+  cursor: pointer; transition: background .15s;
+}
+.ls-back:hover { background: var(--bg4); }
+.ls-prog-wrap { flex:1; display:flex; align-items:center; }
+.ls-count { font-family: var(--mono); font-size: 13px; font-weight:700; color:var(--text); flex-shrink:0; min-width:28px; text-align:right; }
+.ls-count-of { color: var(--text3); font-weight:400; }
+
+/* ── chapter strip ── */
+.ls-strip {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.ls-strip-icon { font-size: 15px; flex-shrink:0; }
+.ls-strip-name { font-size: 12px; font-weight:700; color: var(--text2); flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ls-type-tag {
+  flex-shrink: 0;
+  font-size: 9px; font-weight:700; font-family:var(--mono);
+  letter-spacing:.1em; padding: 3px 9px; border-radius:20px;
+}
+
+/* ── scrollable body ── */
+.ls-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.2rem 1rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+.ls-enter { animation: slideR .22s ease both; }
+.ls-exit  { animation: slideL .18s ease both; }
+@keyframes slideR { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+@keyframes slideL { from{opacity:1;transform:none} to{opacity:0;transform:translateX(-20px)} }
+
+/* ── footer ── */
+.ls-footer {
+  flex-shrink: 0;
+  padding: 10px 14px 18px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.ls-hint {
+  text-align: center;
+  font-size: 11px; color: var(--text3); font-family: var(--mono);
+  margin-bottom: 8px;
+}
+.ls-btn {
+  width: 100%; padding: 15px;
+  font-size: 16px; font-weight:800; font-family: var(--sans);
+  letter-spacing:.02em; border:none; border-radius: 13px; cursor:pointer;
+  transition: all .2s ease;
+}
+.ls-btn-on {
+  background: var(--green); color: #000;
+  box-shadow: 0 4px 22px rgba(0,255,136,.28);
+}
+.ls-btn-on:hover  { box-shadow: 0 4px 32px rgba(0,255,136,.45); transform:translateY(-1px); }
+.ls-btn-on:active { transform: translateY(0); }
+.ls-btn-off {
+  background: #111; color: #2a2a2a;
+  cursor: not-allowed; letter-spacing:.3em;
+}

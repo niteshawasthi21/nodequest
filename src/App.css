@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap');
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #080808;
+  --bg2:     #0f0f0f;
+  --bg3:     #151515;
+  --bg4:     #1c1c1c;
+  --border:  rgba(255,255,255,.07);
+  --border2: rgba(255,255,255,.13);
+  --text:    #efefef;
+  --text2:   #888;
+  --text3:   #444;
+  --green:   #00ff88;
+  --green2:  #00cc6a;
+  --orange:  #ff6b35;
+  --blue:    #00d4ff;
+  --purple:  #bf5fff;
+  --yellow:  #ffd700;
+  --red:     #ff3366;
+  --mono:    'Space Mono', monospace;
+  --sans:    'Syne', sans-serif;
+  --r:       10px;
+  --rL:      14px;
+}
+
+html, body, #root { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 2px; }
+
+/* shared animations */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes scaleIn  { from { opacity:0; transform:scale(.88); } to { opacity:1; transform:scale(1); } }
+@keyframes shake    { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes glow     { 0%,100%{box-shadow:0 0 0 rgba(0,255,136,0)} 50%{box-shadow:0 0 16px rgba(0,255,136,.35)} }
+@keyframes scan     { from{transform:translateY(-100%)} to{transform:translateY(100vh)} }
+@keyframes ripple   { from{transform:scale(0);opacity:.6} to{transform:scale(2.5);opacity:0} }
+@keyframes pop      { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+
+.anim-up  { animation: fadeUp  .28s ease both; }
+.anim-in  { animation: fadeIn  .22s ease both; }
+
+/* XP bar (reused everywhere) */
+.xp-track { height: 5px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.xp-fill  { height:100%; background: var(--green); border-radius: 3px;
+            transition: width .6s cubic-bezier(.34,1.56,.64,1);
+            box-shadow: 0 0 8px rgba(0,255,136,.5); }
